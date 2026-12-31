@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>やること・やりたいことリスト</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.gogleapis.com/css2?family=Caveat:wght@600&disply=swap" rel="stylesheet"
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1 class="app-title">My Plan ♡</h1>
+      <!-- 2つの円グラフエリア -->
+      <div class="summary-cards">
+        <!-- 左：やりたいこと（ピンク） -->
+        <div class="summary-card want-card">
+          <div class="card-title">⭐ やりたいこと</div>
+          <div class="circle-progress" id="want-circle">
+            <div class="circle-inner">
+              <span id="want-percent">0%</span>
+            </div>
+          </div>
+          <div class="card-count" id="want-count">0 / 0 タスク</div>
+        </div>
+
+        <!-- 右：やらなきゃいけないこと（ラベンダー） -->
+        <div class="summary-card must-card">
+          <div class="card-title">☑ やらなきゃいけないこと</div>
+          <div class="circle-progress" id="must-circle">
+            <div class="circle-inner">
+              <span id="must-percent">0%</span>
+            </div>
+          </div>
+          <div class="card-count" id="must-count">0 / 0 タスク</div>
+        </div>
+      </div> <!--←　① summary-cards を閉じる </div> -->
+    </header><!--←　②header を閉じる-->
+
+    <!-- 入力フォーム -->
+    <section class="input-section">
+      <div class="type-selector">
+        <button id="select-want" class="type-btn" onclick="setInputType('want')">やりたい</button>
+        <button id="select-must" class="type-btn active" onclick="setInputType('must')">やらなきゃ</button>
+      </div>
+      <input type="text" id="task-input" placeholder="タスクを入力...">
+      <input type="date" id="date-input">
+      <button class="add-btn" onclick="addTask()">追加する</button>
+    </section>
+
+    <div class="tabs">
+      <button id="tab-want" class="tab-btn active" onclick="switchTab('want')">やりたい</button>
+      <button id="tab-must" class="tab-btn" onclick="switchTab('must')">やらなきゃ</button>
+      <button id="tab-history" class="tab-btn" onclick="switchTab('done')">達成履歴</button>
+    </div>
+
+    <!-- リスト表示エリア -->
+    <main>
+      <ul id="task-list" class="task-list"></ul>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

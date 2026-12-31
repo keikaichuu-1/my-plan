@@ -1,0 +1,309 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  background-color: #fdf6f5;
+  color: #5a5250;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 480px; /* スマホ幅に合わせたサイズ */
+  background-color: #fffbfa;
+  min-height: 100vh;
+  padding: 24px 20px;
+  box-shadow: 0 4px 20px rgba(238,169,174,0.15);
+  display: flex;           /* ← 追加 */
+  flex-direction: column;
+}
+
+.app-title {
+  font-family:'Caveat',cursive;
+  font-size: 2.6rem;
+  text-align: center;
+  color: #6b5e5b;
+  margin-bottom: 6px;
+}
+
+.app-subtitle{
+    font-size: 0.85rem;
+    text-align: center;
+    color: #7d7375;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+/* 進捗率バー */
+/* 2つの円グラフカード（横並び） */
+.summary-cards {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.summary-card {
+  flex: 1;
+  border-radius: 22px;
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.want-card {
+  background-color: #fdecef; /* 薄いピンク */
+}
+
+.must-card {
+  background-color: #efecfa; /* 薄いラベンダー */
+}
+
+.card-title {
+  font-size: 0.78rem;
+  font-weight: bold;
+  color: #5a5250;
+}
+
+/* 円グラフの外側（ドーナツの色の部分） */
+.circle-progress {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(#f2a6ac 0%, #f4dce0 0%);
+}
+
+/* 円グラフの内側（真ん中をくり抜く） */
+.circle-inner {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background-color: #fdecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #5a5250;
+}
+
+.must-card .circle-inner {
+.must-card .circle-progress{
+    background: conic-gradient(#9b8fd9 0%, #e2dcf5 0%);
+}
+  background-color: #efecfa;
+}
+
+.card-count {
+  font-size: 0.8rem;
+  color: #6b5e5b;
+  font-weight: bold;
+}
+
+/* 入力フォーム(ふんわり白カード） */
+.input-section {
+  background-color: #ffffff;
+  padding: 16px;
+  border-radius: 20px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0);
+  border: 1px sold #f5eceb;
+}
+
+.type-selector {
+  display: flex;
+  gap: 8px;
+}
+
+.type-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background-color: #f3eff0;
+  color: #7d7375;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: 0.2s;
+
+
+}
+
+/*選択中:「やらなきゃ」はラベンダー、「やりたい」はピンクに */
+#select-must.active {
+  background-color: #a99ce0;
+  color: #fff;
+}
+
+#select-want.active {
+    background-color: #f2a6ac;
+    color: #fff;
+}
+
+input[type="text"],
+input[type="date"] {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #f2e8e7;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  color: #5a5250;
+  background-color: #fffdfd;
+  outline: none;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus {
+    border-color: #f2a6ac;
+}
+
+.add-btn {
+  /* 「やらなきゃ」選択時の追加ボタン（ラベンダー） */
+.add-btn.must-mode {
+  background-color: #a99ce0;
+  box-shadow: 0 3px 8px rgba(169, 156, 224, 0.35);
+}
+  width: 100%;
+  padding: 12px;
+  background-color: #f2a6ac;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(242,166,172,0.35);
+}
+
+/* タブ (角丸のタブ風デザイン）*/
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px 6px;
+  background-color: #f1efee;
+  border: none;
+  border-radius: 14px 14px 0 0;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #7d7375;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  /* 「やらなきゃ」タブが選ばれているときはラベンダー色に */
+#tab-must.active {
+  background-color: #e2dcf5;
+  color: #5a5250;
+}
+
+/* 「達成履歴」タブが選ばれているときは少し落ち着いたベージュ系に */
+#tab-history.active {
+  background-color: #ece6e4;
+  color: #5a5250;
+}
+  background-color: #f9d8da;
+  color: #5a5250;
+}
+
+/* タスクリスト */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background-color: #ffffff;
+  border: 1px solid #f5eceb;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.task-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+task-info input[type="checkbox"]{
+    width:20px;
+    height: 20px;
+    accent-color: #f2a6ac;
+    cursor: pointer;
+}
+
+.task-title {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #5a5250;
+}
+
+.task-date {
+  font-size: 0.8rem;
+  color: #9e8f8d;
+  margin-top: 2px;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #c5b8b6;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0 6px;
+}
+
+/* === 追加：色分けの強制上書き === */
+
+/* 1. 「やらなきゃ」選択時の「追加する」ボタン（紫） */
+.add-btn.must-mode {
+  background-color: #a99ce0 !important;
+  box-shadow: 0 3px 8px rgba(169, 156, 224, 0.35) !important;
+}
+
+/* 2. 下の「やりたい」タブ（選択時：ピンク） */
+#tab-want.active {
+  background-color: #f9d8da !important;
+  color: #5a5250 !important;
+}
+
+/* 3. 下の「やらなきゃ」タブ（選択時：紫） */
+#tab-must.active {
+  background-color: #e2dcf5 !important;
+  color: #5a5250 !important;
+}
+
+/* 4. 下の「達成履歴」タブ（選択時：ベージュ） */
+#tab-history.active {
+  background-color: #ece6e4 !important;
+  color: #5a5250 !important;
+}
+
+/* 残り日数の赤文字表示 */
+.remain-text {
+  color: #e05a65; /* パステルに馴染む可愛めの赤 */
+  font-weight: bold;
+}
